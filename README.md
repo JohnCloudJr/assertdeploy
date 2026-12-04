@@ -6,9 +6,9 @@
 
 Independent, deterministic deployment verification for human and AI-assisted software delivery. Linux-first; MIT licensed; standard-library runtime. No AI, required cloud account, telemetry, or automatic remediation.
 
-**Status:** private development candidate (`0.1.0.dev1`), not a public release.
+**Version:** `0.1.0` — initial experimental release candidate. Independently review the verification contract and use only on authorized systems. This project has not undergone an independent third-party security audit.
 
-## Local installation (candidate checkout)
+## Local installation (trusted source checkout)
 
 Use an isolated Python environment with Python 3.10+ on Linux. Build/install from the trusted checkout; no runtime dependencies are required. The build backend may require setuptools and wheel. Do not install a same-named package from a public registry unless its provenance has been verified.
 
@@ -30,7 +30,7 @@ PYTHONPATH=src python3 -m assertdeploy verify examples/contract.json --root exam
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-Reports go to stdout. Exit 0 = PASS; 1 = FAIL; 2 = invalid input or execution error; 3 = UNVERIFIED. Only the first means every requested check passed. Optional HTTP and systemd service checks require separate explicit flags. See [contract reference](docs/CONTRACT.md) for fields, limits, and trust assumptions.
+Reports go to stdout. Exit 0 = PASS; 1 = FAIL; 2 = invalid input or execution error; 3 = UNVERIFIED. Only the first means every requested check passed. Optional HTTP and systemd service checks require separate explicit flags. See [contract reference](docs/CONTRACT.md) for fields, limits, and trust assumptions. See [validation and limitations](docs/VALIDATION.md) for the scope of testing.
 
 Do not treat a passing report as proof of safety, authenticity, completeness, or recovery. The operator must independently trust the expected contract and select an authorized, quiescent deployment root. No code is executed from the target. The tool does not change file contents or start/stop services; normal reads may update access times and authorized HTTP GETs may produce server-side effects.
 

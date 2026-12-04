@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased — 0.1.0.dev1
+## 0.1.0 — initial release candidate
 - Adopt AssertDeploy as the product, distribution, Python module and CLI identity.
 - Reject malformed HTTP URL authorities and add regression coverage.
 - Include maintainer-provided branding and checkout installation instructions.
+- Add release metadata and a scoped validation summary. Verification engine and tests are unchanged from the host-qualified 0.1.0.dev1 candidate.
 
 ## Historical development baseline — 0.1.0.dev0
 - Stage 1: engineering baseline, roadmap, security and contribution policies.
