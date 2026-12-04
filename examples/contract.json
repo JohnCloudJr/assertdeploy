@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "release_id": "demo-1",
+  "expected_files": {
+    "app.txt": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03"
+  },
+  "protected_files": {
+    "config.txt": "4378f5f8c155589bc148ca4213669f0b620dd18942e10450eae5779ce6c59beb"
+  },
+  "absent_paths": [
+    "old.txt"
+  ],
+  "inventory": {
+    ".": [
+      "app.txt",
+      "config.txt"
+    ]
+  }
+}
