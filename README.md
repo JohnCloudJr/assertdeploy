@@ -2,12 +2,24 @@
 
 **Don't trust the deployment. Verify it.**
 
-DeployProof is an independent, deterministic deployment verifier for human and AI-assisted software delivery. It is intended for Linux operators, developers and small teams using manual or automated deployments.
+Independent, deterministic deployment verification for human and AI-assisted software delivery. Linux-first; MIT licensed; standard-library runtime. No AI, required cloud account, telemetry, or automatic remediation.
 
-**Status:** private development; v0.1.0 planned. No working verifier or release is available yet.
+**Status:** private development candidate (`0.1.0.dev0`), not a public release.
 
-The planned CLI evaluates an operator-approved deployment contract against a target directory and selected runtime checks. It reports PASS, FAIL or UNVERIFIED without installing, repairing or rolling back software. No AI service, telemetry or root access is required for supported user-level checks.
+## Try a synthetic deployment
 
-See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), [contributing](CONTRIBUTING.md), and [security](SECURITY.md).
+From the repository root on Linux with Python 3.10 or newer:
 
-MIT license. Maintained by JohnCloudJr, with belix.ai attribution.
+```sh
+PYTHONPATH=src python3 -m deployproof verify examples/contract.json --root examples/fixture
+PYTHONPATH=src python3 -m deployproof verify examples/contract.json --root examples/fixture --format json
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+```
+
+Reports go to stdout. Exit 0 = PASS; 1 = FAIL; 2 = invalid input or execution error; 3 = UNVERIFIED. Only the first means every requested check passed. Optional HTTP and systemd service checks require separate explicit flags. See [contract reference](docs/CONTRACT.md) for fields, limits, and trust assumptions.
+
+Do not treat a passing report as proof of safety, authenticity, completeness, or recovery. The operator must independently trust the expected contract and select an authorized, quiescent deployment root. No code is executed from the target. The tool does not change file contents or start/stop services; normal reads may update access times and authorized HTTP GETs may produce server-side effects.
+
+[Architecture](docs/ARCHITECTURE.md) · [Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+Maintained by JohnCloudJr, with belix.ai attribution.
