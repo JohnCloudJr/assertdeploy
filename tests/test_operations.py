@@ -103,6 +103,17 @@ class OperationalTests(unittest.TestCase):
                 server.shutdown()
                 worker.join(timeout=3)
 
+    def test_http_authority_validation(self):
+        for url in ("http://localhost:/", "http://[::1]:/", "http://[::1]suffix/",
+                    "http://[::1]suffix:8080/", "http://localhost:000080/",
+                    "http://localhost:65536/", "http://localhost:0/"):
+            with self.subTest(url=url), self.assertRaises(core.Invalid):
+                core.parse(json.dumps(dict(self.contract, http_checks={url: 200})).encode())
+        for url in ("http://localhost/", "http://localhost:8080/", "http://[::1]:8080/",
+                    "https://example.test/health"):
+            with self.subTest(url=url):
+                core.parse(json.dumps(dict(self.contract, http_checks={url: 200})).encode())
+
     def test_operational_validation(self):
         changes = [{"permissions": {"app.txt": "9999"}}, {"inventory": {".": ["../x"]}},
                    {"inventory": {".": ["a", "a"]}}, {"http_checks": {"file:///tmp/x": 200}},

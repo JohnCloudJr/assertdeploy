@@ -109,6 +109,7 @@ def parse(raw):
                     u = urlsplit(name)
                     if (len(name) > 1024 or not re.fullmatch(r"[A-Za-z0-9.:/\[\]_-]+", name)
                             or u.scheme not in ("http", "https") or not u.hostname
+                            or not re.fullmatch(r"(?:\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9._-]+)(?::[0-9]{1,5})?", u.netloc)
                             or u.username is not None or u.password is not None
                             or u.query or u.fragment or u.port == 0
                             or not 100 <= (value if type(value) is int else 0) <= 599):
