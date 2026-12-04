@@ -330,10 +330,10 @@ def render(report, fmt):
     if fmt == "json":
         return json.dumps(report, indent=2, sort_keys=True)
     if fmt == "markdown":
-        lines = [f"# DeployProof: {report['release_id']}", "", f"Result: **{report['status']}**", "", "| Check | Path | Result | Reason |", "|---|---|---|---|"]
+        lines = [f"# AssertDeploy: {report['release_id']}", "", f"Result: **{report['status']}**", "", "| Check | Path | Result | Reason |", "|---|---|---|---|"]
         lines.extend(f"| {r['kind']} | `{r['path']}` | {r['status']} | {r['reason']} |" for r in report["checks"])
         return "\n".join(lines)
-    return "\n".join([f"DeployProof: {report['release_id']}", *[f"{r['status']:10} {r['kind']} {r['path']}: {r['reason']}" for r in report["checks"]], f"RESULT: {report['status']}"])
+    return "\n".join([f"AssertDeploy: {report['release_id']}", *[f"{r['status']:10} {r['kind']} {r['path']}: {r['reason']}" for r in report["checks"]], f"RESULT: {report['status']}"])
 
 
 def main(argv=None):

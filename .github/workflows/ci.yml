@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: deployproof-ci-${{ github.ref }}
+  group: assertdeploy-ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   test:

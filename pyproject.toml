@@ -3,14 +3,14 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "deployproof-cli"
-version = "0.1.0.dev0"
+name = "assertdeploy"
+version = "0.1.0.dev1"
 description = "Independent read-only Linux deployment verification"
 requires-python = ">=3.10"
 dependencies = []
 
 [project.scripts]
-deployproof = "deployproof.core:main"
+assertdeploy = "assertdeploy.core:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -7,7 +7,7 @@ import threading
 import unittest
 from unittest.mock import patch
 
-from deployproof import core
+from assertdeploy import core
 import test_core
 from test_core import sha
 

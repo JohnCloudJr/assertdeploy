@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from deployproof import core
+from assertdeploy import core
 
 
 def sha(data):
@@ -35,7 +35,7 @@ class VerifyTests(unittest.TestCase):
     def cli(self, fmt="json"):
         path = self.base / "contract.json"
         path.write_text(json.dumps(self.contract))
-        return subprocess.run([sys.executable, "-m", "deployproof", "verify", str(path),
+        return subprocess.run([sys.executable, "-m", "assertdeploy", "verify", str(path),
                                "--root", str(self.root), "--format", fmt],
                               capture_output=True, text=True, timeout=10)
 
